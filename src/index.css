@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F7F3EA;
+  --color-cream-soft: #EFE9DC;
+  --color-paper: #FBF9F4;
+  --color-forest: #1B3B2B;
+  --color-forest-deep: #12291E;
+  --color-forest-soft: #26503B;
+  --color-tea: #6B4423;
+  --color-tea-light: #8A5A32;
+  --color-gold: #C9A24B;
+  --color-gold-soft: #DFC47D;
+  --color-ink: #1D241E;
+  --color-muted: #5A6058;
+  --color-line: rgba(27, 59, 43, 0.12);
+
+  --font-display: "Fraunces", "Hind Siliguri", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    text-wrap: balance;
+  }
+}
+
+.coupon-perforation {
+  background-image: radial-gradient(circle at 0 50%, var(--color-cream) 9px, transparent 9.5px),
+    radial-gradient(circle at 100% 50%, var(--color-cream) 9px, transparent 9.5px);
+}
+
+.coupon-dashed-line {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(27, 59, 43, 0.22) 0,
+    rgba(27, 59, 43, 0.22) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  height: 1px;
+}
+
+@keyframes settleIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes couponReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) translateX(0) scaleX(0.9);
+  }
+  28% {
+    opacity: 0.42;
+  }
+  65% {
+    opacity: 0.28;
+    transform: translateY(-28px) translateX(6px) scaleX(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-64px) translateX(-4px) scaleX(1.25);
+  }
+}
+
+@keyframes goldSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  75% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-settle {
+  animation: settleIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-coupon-reveal {
+  animation: couponReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-steam-1 {
+  animation: steamRise 4.8s ease-in-out infinite;
+}
+
+.animate-steam-2 {
+  animation: steamRise 5.6s ease-in-out 1.4s infinite;
+}
+
+.animate-steam-3 {
+  animation: steamRise 5.2s ease-in-out 2.8s infinite;
+}
+
+.animate-gold-sweep {
+  animation: goldSweep 1.35s cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+}
+
+.animate-soft-float {
+  animation: softFloat 6s ease-in-out infinite;
+}
+
+.stagger-1 { animation-delay: 40ms; }
+.stagger-2 { animation-delay: 110ms; }
+.stagger-3 { animation-delay: 180ms; }
+.stagger-4 { animation-delay: 250ms; }
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Global tactile animations for every button & button-styled link */
+button:not(:disabled),
+a[class*="rounded-xl"],
+a[class*="rounded-lg"] {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+button:not(:disabled):hover,
+a[class*="rounded-xl"]:hover,
+a[class*="rounded-lg"]:hover {
+  transform: translateY(-1.5px);
+}
+
+button:not(:disabled):active,
+a[class*="rounded-xl"]:active,
+a[class*="rounded-lg"]:active {
+  transform: scale(0.965) translateY(0);
+  transition-duration: 90ms;
+}
+
+button:focus-visible,
+a[class*="rounded-xl"]:focus-visible,
+a[class*="rounded-lg"]:focus-visible {
+  outline: 2px solid rgba(201, 162, 75, 0.85);
+  outline-offset: 2px;
+}
+
+/* Subtle diagonal sheen sweep on primary filled buttons */
+button[class*="bg-[#1B3B2B]"]:not(:disabled),
+button[class*="bg-[#6B4423]"]:not(:disabled),
+a[class*="bg-[#1B3B2B]"] {
+  position: relative;
+  overflow: hidden;
+}
+
+button[class*="bg-[#1B3B2B]"]:not(:disabled)::after,
+button[class*="bg-[#6B4423]"]:not(:disabled)::after,
+a[class*="bg-[#1B3B2B]"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(223, 196, 125, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button[class*="bg-[#1B3B2B]"]:not(:disabled):hover::after,
+button[class*="bg-[#6B4423]"]:not(:disabled):hover::after,
+a[class*="bg-[#1B3B2B]"]:hover::after {
+  transform: translateX(120%);
+}
+
+button[class*="bg-[#1B3B2B]"]:not(:disabled):hover,
+button[class*="bg-[#6B4423]"]:not(:disabled):hover,
+a[class*="bg-[#1B3B2B]"]:hover {
+  box-shadow: 0 10px 22px -12px rgba(27, 59, 43, 0.55);
+}
+
+/* Gentle subtle lift shadow on outlined/cream buttons */
+button[class*="bg-[#FBF9F4]"]:not(:disabled):hover,
+button[class*="bg-[#F7F3EA]"]:not(:disabled):hover,
+button[class*="border-[#1B3B2B]"]:not(:disabled):hover {
+  box-shadow: 0 8px 18px -12px rgba(27, 59, 43, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-settle,
+  .animate-coupon-reveal,
+  .animate-steam-1,
+  .animate-steam-2,
+  .animate-steam-3,
+  .animate-gold-sweep,
+  .animate-soft-float {
+    animation: none !important;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  button:not(:disabled),
+  a[class*="rounded-xl"],
+  a[class*="rounded-lg"],
+  button[class*="bg-[#1B3B2B]"]:not(:disabled)::after,
+  button[class*="bg-[#6B4423]"]:not(:disabled)::after,
+  a[class*="bg-[#1B3B2B]"]::after {
+    transition: none !important;
+    transform: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

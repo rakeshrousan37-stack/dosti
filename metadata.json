@@ -1,0 +1,6 @@
+{
+  "name": "CHA KHOR – Friend Treat",
+  "description": "Referral-based digital gift coupon platform for CHA KHOR tea shop. Buy one cup of tea and gift a free cup of tea or coffee to a friend with QR redemption and admin management.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

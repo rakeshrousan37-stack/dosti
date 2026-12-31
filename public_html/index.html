@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOSTI – Friend Treat</title>
+    <link rel="icon" type="image/jpeg" href="./assets/logo.jpeg" />
+    <meta
+      name="description"
+      content="Buy one cup of tea at DOSTI and gift one free cup of tea or coffee to your friend. Digital coupon generation, QR redemption, and shop management."
+    />
+    <meta property="og:title" content="DOSTI – Friend Treat" />
+    <meta
+      property="og:description"
+      content="A little treat. A big smile. বন্ধুকে চা খাওয়াও, আনন্দ ছড়িয়ে দাও।"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Sticky 3-Zone Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <button type="button" class="brand-btn" data-nav="home" data-scroll="top" aria-label="DOSTI">
+          <img src="./assets/logo.jpeg" alt="DOSTI" class="brand-logo" />
+        </button>
+
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <button type="button" class="nav-link is-active" data-nav="home" data-scroll="top" data-i18n="nav.home">Home</button>
+          <button type="button" class="nav-link" data-nav="home" data-scroll="how-it-works" data-i18n="nav.howItWorks">How It Works</button>
+          <button type="button" class="nav-link" data-nav="lookup" data-i18n="nav.myCoupon">My Coupon</button>
+          <button type="button" class="nav-link" data-nav="admin" data-i18n="nav.admin">Admin</button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary header-cta" data-nav="home" data-scroll="register" data-i18n="nav.giftCup">Gift a Cup</button>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path id="mobileMenuIconPath" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer hidden" id="mobileDrawer">
+        <button type="button" class="mobile-nav-link" data-nav="home" data-scroll="top" data-i18n="nav.home">Home</button>
+        <button type="button" class="mobile-nav-link" data-nav="home" data-scroll="how-it-works" data-i18n="nav.howItWorks">How It Works</button>
+        <button type="button" class="mobile-nav-link" data-nav="lookup" data-i18n="nav.myCoupon">My Coupon</button>
+        <button type="button" class="mobile-nav-link" data-nav="admin" data-i18n="nav.admin">Admin</button>
+        <button type="button" class="btn btn-primary mobile-drawer-cta" data-nav="home" data-scroll="register" data-i18n="nav.giftCup">Gift a Cup</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ==================== VIEW: HOME ==================== -->
+      <div id="view-home">
+        <div id="top">
+          <!-- Section 1: Hero Split -->
+          <section class="container hero-section">
+            <div class="hero-grid">
+              <div class="hero-copy">
+                <div>
+                  <div class="hero-topbar">
+                    <span class="eyebrow" data-i18n="hero.eyebrow">Friend Treat Campaign · DOSTI</span>
+                    <div class="lang-switch" role="group" aria-label="Language switch">
+                      <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+                      <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+                    </div>
+                  </div>
+
+                  <h1 class="hero-title animate-settle stagger-1" data-i18n="hero.headline">
+                    বন্ধুকে চা খাওয়াও, আনন্দ ছড়িয়ে দাও।
+                  </h1>
+                  <p class="hero-tagline animate-settle stagger-2" data-i18n="hero.tagline">
+                    A LITTLE TREAT. A BIG SMILE.
+                  </p>
+                  <p class="hero-desc animate-settle stagger-3" data-i18n="hero.desc">
+                    Buy one cup of tea at DOSTI and share a complimentary cup of spiced tea or freshly brewed coffee with a friend. Register your treat below to generate an instant QR coupon.
+                  </p>
+                </div>
+
+                <div class="hero-ctas animate-settle stagger-4">
+                  <button type="button" class="btn btn-primary btn-lg" data-nav="home" data-scroll="register">
+                    <span data-i18n="hero.primaryCta">Create Friend Coupon</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                  <button type="button" class="btn btn-outline btn-lg" data-nav="lookup" data-i18n="hero.secondaryCta">
+                    Check Coupon Status
+                  </button>
+                </div>
+              </div>
+
+              <div class="animate-settle stagger-2">
+                <div class="hero-media-card">
+                  <img
+                    src="./assets/hero-tea.jpg"
+                    alt="Two steaming ceramic cups of DOSTI spiced milk tea on a walnut table"
+                    class="hero-media-img"
+                  />
+                  <div class="steam-layer" aria-hidden="true">
+                    <span class="steam-wisp animate-steam-1"></span>
+                    <span class="steam-wisp steam-wisp-gold animate-steam-2"></span>
+                    <span class="steam-wisp animate-steam-3"></span>
+                  </div>
+                  <div class="hero-media-caption">
+                    <p class="hero-caption-kicker" data-i18n="hero.captionKicker">Buy One Tea · Gift One Free</p>
+                    <p class="hero-caption-title" data-i18n="hero.captionTitle">Freshly brewed daily at DOSTI</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4-Step Strip -->
+            <div class="steps-strip" id="stepsStrip"></div>
+          </section>
+
+          <!-- Section 2: Gift Drinks Showcase + Story -->
+          <section id="how-it-works" class="showcase-section">
+            <div class="container">
+              <div class="reveal-section" data-reveal>
+                <h2 class="section-heading" data-i18n="how.title">Two drinks to gift, one simple promise</h2>
+                <p class="section-subtitle" data-i18n="how.subtitle">Pick your friend’s favorite cup when creating their digital Friend Treat voucher.</p>
+
+                <div class="drinks-grid">
+                  <article class="drink-card" data-select-gift="tea">
+                    <div class="drink-img-wrap">
+                      <img src="./assets/gift-tea.jpg" alt="DOSTI steaming spiced milk tea in a matte cream stoneware cup" class="drink-img" />
+                    </div>
+                    <div class="drink-body">
+                      <p class="drink-meta" data-i18n="how.teaMeta">Complimentary Cup · Single Redemption</p>
+                      <div class="drink-title-row">
+                        <h3 class="drink-title" data-i18n="how.teaTitle">One Free Tea</h3>
+                        <span class="drink-cta-inline">
+                          <span data-i18n="how.choose">Choose</span>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </span>
+                      </div>
+                      <p class="drink-desc" data-i18n="how.teaDesc">Slow-brewed Assam leaves simmered with green cardamom, fresh ginger, and velvety milk.</p>
+                    </div>
+                  </article>
+
+                  <article class="drink-card" data-select-gift="coffee">
+                    <div class="drink-img-wrap">
+                      <img src="./assets/gift-coffee.jpg" alt="DOSTI artisan latte coffee in a forest green ceramic cup" class="drink-img" />
+                    </div>
+                    <div class="drink-body">
+                      <p class="drink-meta" data-i18n="how.coffeeMeta">Complimentary Cup · Single Redemption</p>
+                      <div class="drink-title-row">
+                        <h3 class="drink-title" data-i18n="how.coffeeTitle">One Free Coffee</h3>
+                        <span class="drink-cta-inline">
+                          <span data-i18n="how.choose">Choose</span>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </span>
+                      </div>
+                      <p class="drink-desc" data-i18n="how.coffeeDesc">Freshly pulled espresso folded with silky steamed milk and warm roasted aroma.</p>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- Story Band -->
+              <div class="story-band reveal-section" data-reveal>
+                <div class="story-img-wrap">
+                  <img src="./assets/story-garden.jpg" alt="Freshly picked hillside tea leaves in a woven bamboo tray" class="story-img" />
+                </div>
+                <div class="story-copy">
+                  <h2 class="section-heading" style="font-size: clamp(1.55rem, 2.5vw, 2rem);" data-i18n="how.storyHeading">
+                    Brewed for quiet mornings and shared evenings
+                  </h2>
+                  <p class="section-subtitle" style="margin-top: 0;" data-i18n="how.storyBody">
+                    At DOSTI, a cup of tea has always been an invitation to pause and catch up. Friend Treat turns every solo visit into a reason to bring someone along — because the best blends are shared.
+                  </p>
+                  <ul class="story-list" id="storyList"></ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 3: Registration Form OR Generated Coupon -->
+          <section id="register" class="container register-section">
+            <div id="registerCouponView" class="hidden">
+              <div class="text-center" style="max-width: 640px; margin: 0 auto 32px;">
+                <p class="eyebrow" data-i18n="coupon.title">Digital Gift Coupon</p>
+                <h2 class="section-heading" style="margin-top: 8px;" data-i18n="coupon.readyTitle">
+                  Your Friend Treat coupon is ready
+                </h2>
+                <p class="section-subtitle" style="margin-inline: auto;" data-i18n="coupon.subtitle">
+                  Present this QR pass at the DOSTI counter to claim your complimentary cup.
+                </p>
+              </div>
+              <div id="generatedCouponMount"></div>
+            </div>
+
+            <div id="registerFormView" class="register-grid reveal-section" data-reveal>
+              <div class="register-info">
+                <h2 class="section-heading" data-i18n="register.title">Send a Friend Treat</h2>
+                <p class="section-subtitle" style="margin-top: 0;" data-i18n="register.subtitle">
+                  Fill in your details and your friend’s details after enjoying your cup of tea.
+                </p>
+                <p class="privacy-note" data-i18n="register.privacyNote">
+                  Mobile numbers are stored locally in this browser for verification and never shown publicly.
+                </p>
+
+                <!-- Inline Past Coupons Lookup -->
+                <div class="history-panel">
+                  <div class="history-heading">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+                    <h3 data-i18n="register.historyTitle">View Past Coupons</h3>
+                  </div>
+                  <p style="font-size: 0.78rem; color: var(--muted);" data-i18n="register.historySubtitle">
+                    Already sent a treat? Enter your mobile number to view your past coupons.
+                  </p>
+                  <form id="inlineHistoryForm" class="history-form">
+                    <input
+                      id="historyPhoneInput"
+                      type="tel"
+                      maxlength="20"
+                      class="input input-paper input-sm font-mono tabular-nums"
+                      data-i18n-placeholder="register.historyPlaceholder"
+                      placeholder="Your mobile number (e.g. 01712345678)"
+                    />
+                    <button type="submit" class="btn btn-primary btn-sm" id="historySearchBtn" data-i18n="register.historyBtn">
+                      Find Past Coupons
+                    </button>
+                  </form>
+                  <div id="inlineHistoryAlert" class="hidden"></div>
+                  <div id="inlineHistoryResults" class="hidden"></div>
+                </div>
+
+                <!-- Recent Session Coupons -->
+                <div id="recentSessionWrap" class="history-panel hidden">
+                  <p style="font-size: 0.76rem; font-weight: 600; color: var(--muted);" data-i18n="register.recentTitle">
+                    Created in this visit
+                  </p>
+                  <div id="recentSessionList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                </div>
+              </div>
+
+              <div>
+                <form id="couponRegisterForm" class="form-card" novalidate>
+                  <div id="registerError" class="alert alert-error hidden" role="alert"></div>
+
+                  <div class="form-row-2">
+                    <div>
+                      <label class="field-label" for="customerName" data-i18n="register.customerName">Your Full Name</label>
+                      <input id="customerName" type="text" required maxlength="80" class="input" data-i18n-placeholder="register.customerNamePh" placeholder="e.g. Rahim Uddin" />
+                    </div>
+                    <div>
+                      <label class="field-label" for="customerPhone" data-i18n="register.customerPhone">Your Mobile Number</label>
+                      <input id="customerPhone" type="tel" required maxlength="20" class="input font-mono tabular-nums" data-i18n-placeholder="register.customerPhonePh" placeholder="e.g. 01712345678" />
+                      <button type="button" id="customerHistoryShortcut" class="btn-text-link hidden" style="margin-top: 6px; font-size: 0.76rem; display: inline-flex; align-items: center; gap: 5px;">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+                        <span data-i18n="register.historyShortcut">View past coupons for this number</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div>
+                      <label class="field-label" for="friendName" data-i18n="register.friendName">Friend's Full Name</label>
+                      <input id="friendName" type="text" required maxlength="80" class="input" data-i18n-placeholder="register.friendNamePh" placeholder="e.g. Tanvir Ahmed" />
+                    </div>
+                    <div>
+                      <label class="field-label" for="friendPhone" data-i18n="register.friendPhone">Friend's Mobile Number</label>
+                      <input id="friendPhone" type="tel" required maxlength="20" class="input font-mono tabular-nums" data-i18n-placeholder="register.friendPhonePh" placeholder="e.g. 01812345678" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="field-label" data-i18n="register.selectGift">Select Free Gift</span>
+                    <div class="gift-toggle-grid">
+                      <button type="button" class="gift-option-btn is-tea-active" data-gift-btn="tea">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                        <span data-i18n="register.giftTea">One Free Tea</span>
+                      </button>
+                      <button type="button" class="gift-option-btn" data-gift-btn="coffee">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>
+                        <span data-i18n="register.giftCoffee">One Free Coffee</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="purchaseConfirmed" checked />
+                    <span data-i18n="register.purchaseConfirm">I have purchased a cup of tea at DOSTI.</span>
+                  </label>
+
+                  <button type="submit" class="btn btn-primary btn-full" id="registerSubmitBtn" data-i18n="register.submit">
+                    Generate Coupon
+                  </button>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 4: Customer Testimonials -->
+          <section id="stories" class="testimonials-section">
+            <div class="container reveal-section" data-reveal>
+              <div class="testimonials-header">
+                <div style="max-width: 640px;">
+                  <p class="eyebrow" data-i18n="testimonials.eyebrow">Community Stories</p>
+                  <h2 class="section-heading" style="margin-top: 8px;" data-i18n="testimonials.title">
+                    Shared over a warm cup at DOSTI
+                  </h2>
+                  <p class="section-subtitle" data-i18n="testimonials.subtitle">
+                    Read how regular tea lovers enjoyed gifting a free cup, or share your own Friend Treat moment.
+                  </p>
+                </div>
+                <div id="testimonialsAvgSummary" class="testimonials-summary hidden"></div>
+              </div>
+
+              <div class="testimonials-grid">
+                <form id="testimonialForm" class="form-card testimonial-form-card" novalidate>
+                  <h3 style="font-size: 1.25rem; font-weight: 600; color: var(--forest);" data-i18n="testimonials.formTitle">
+                    Share your experience
+                  </h3>
+                  <div id="testimonialError" class="alert alert-error hidden" role="alert"></div>
+                  <div id="testimonialSuccess" class="alert alert-success hidden" role="status"></div>
+
+                  <div>
+                    <label class="field-label" for="testimonialName" data-i18n="testimonials.nameLabel">Your Name</label>
+                    <input
+                      id="testimonialName"
+                      type="text"
+                      required
+                      maxlength="60"
+                      class="input"
+                      data-i18n-placeholder="testimonials.namePh"
+                      placeholder="e.g. Nadia Islam"
+                    />
+                  </div>
+
+                  <div class="form-row-2" style="align-items: end;">
+                    <div>
+                      <span class="field-label" data-i18n="testimonials.drinkLabel">Favorite Treat</span>
+                      <div class="gift-toggle-grid" style="gap: 8px;">
+                        <button type="button" class="gift-option-btn is-tea-active" data-t-drink="tea" style="padding: 10px 8px; font-size: 0.78rem;">
+                          <span data-i18n="testimonials.drinkTea">Tea</span>
+                        </button>
+                        <button type="button" class="gift-option-btn" data-t-drink="coffee" style="padding: 10px 8px; font-size: 0.78rem;">
+                          <span data-i18n="testimonials.drinkCoffee">Coffee</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <span class="field-label" data-i18n="testimonials.ratingLabel">Your Rating</span>
+                      <div class="star-picker" id="testimonialStarPicker" role="group" aria-label="Star rating"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                      <label class="field-label" style="margin-bottom: 0;" for="testimonialMessage" data-i18n="testimonials.messageLabel">Your Story</label>
+                      <span id="testimonialCharCount" class="font-mono tabular-nums" style="font-size: 0.72rem; color: var(--muted);">0/360</span>
+                    </div>
+                    <textarea
+                      id="testimonialMessage"
+                      rows="4"
+                      required
+                      maxlength="360"
+                      class="input testimonial-textarea"
+                      data-i18n-placeholder="testimonials.messagePh"
+                      placeholder="Tell us about sharing a Friend Treat cup with someone special..."
+                    ></textarea>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary btn-full" style="height: 44px;" data-i18n="testimonials.submit">
+                    Post Your Story
+                  </button>
+                </form>
+
+                <div id="testimonialsListMount"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW: MY COUPON LOOKUP ==================== -->
+      <section id="view-lookup" class="lookup-section hidden">
+        <div class="text-center animate-settle" style="max-width: 640px; margin-inline: auto;">
+          <h1 class="section-heading" data-i18n="lookup.title">Check &amp; Download Your Coupon</h1>
+          <p class="section-subtitle" style="margin-inline: auto;" data-i18n="lookup.subtitle">
+            Enter a unique DOSTI coupon code to view its live status, expiry date, or download the gift card again.
+          </p>
+        </div>
+
+        <form id="lookupForm" class="lookup-form">
+          <input
+            id="lookupCodeInput"
+            type="text"
+            maxlength="32"
+            class="input input-paper font-mono"
+            style="text-transform: uppercase; letter-spacing: 0.06em;"
+            data-i18n-placeholder="lookup.placeholder"
+            placeholder="Enter code, e.g. DS-8F2K-9M1A"
+          />
+          <button type="submit" class="btn btn-primary" data-i18n="lookup.button">Find Coupon</button>
+        </form>
+
+        <p class="text-center" style="margin-top: 12px; font-size: 0.78rem; color: var(--muted);" data-i18n="lookup.privacyCaption">
+          Phone numbers are masked on public lookup to protect customer privacy.
+        </p>
+
+        <div id="lookupError" class="alert alert-error hidden" style="max-width: 560px; margin: 20px auto 0;" role="alert"></div>
+        <div id="lookupResultMount" style="margin-top: 32px;"></div>
+      </section>
+
+      <!-- ==================== VIEW: ADMIN DASHBOARD ==================== -->
+      <div id="view-admin" class="hidden">
+        <!-- Admin Setup / Login -->
+        <section id="adminAuthSection" class="admin-auth-wrap">
+          <div class="admin-auth-card">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px;">
+              <div>
+                <img src="./assets/logo.jpeg" alt="DOSTI" class="admin-auth-logo" />
+                <h1 class="section-heading" style="font-size: 1.75rem;" id="adminAuthTitle">DOSTI Counter &amp; Admin</h1>
+              </div>
+              <div class="lang-switch">
+                <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+                <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+              </div>
+            </div>
+
+            <p style="font-size: 0.875rem; color: var(--muted); margin-bottom: 22px;" id="adminAuthSubtitle">
+              Sign in with your authorized administrator credentials to verify coupons and view shop reports.
+            </p>
+
+            <div id="adminAuthError" class="alert alert-error hidden" style="margin-bottom: 16px;" role="alert"></div>
+
+            <form id="adminSetupForm" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
+              <div>
+                <label class="field-label" for="setupFullName" data-i18n="admin.fullName">Full Name</label>
+                <input id="setupFullName" type="text" required class="input" />
+              </div>
+              <div>
+                <label class="field-label" for="setupUsername" data-i18n="admin.username">Username</label>
+                <input id="setupUsername" type="text" required class="input" />
+              </div>
+              <div>
+                <label class="field-label" for="setupPassword" data-i18n="admin.password">Password</label>
+                <input id="setupPassword" type="password" required minlength="6" class="input" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-full" data-i18n="admin.createAdmin">Create Admin Account</button>
+            </form>
+
+            <form id="adminLoginForm" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
+              <div>
+                <label class="field-label" for="loginUsername" data-i18n="admin.username">Username</label>
+                <input id="loginUsername" type="text" required class="input" />
+              </div>
+              <div>
+                <label class="field-label" for="loginPassword" data-i18n="admin.password">Password</label>
+                <input id="loginPassword" type="password" required class="input" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-full" data-i18n="admin.signIn">Sign In</button>
+            </form>
+
+            <p style="margin-top: 16px; font-size: 0.75rem; color: var(--muted); line-height: 1.5;" data-i18n="admin.staticNotice">
+              Static mode: admin credentials and coupon records are stored locally in this browser.
+            </p>
+          </div>
+        </section>
+
+        <!-- Authenticated Admin Shell -->
+        <section id="adminAppSection" class="container admin-shell hidden">
+          <div class="admin-header-bar">
+            <div>
+              <p class="eyebrow" id="adminWelcomeLine">DOSTI Admin</p>
+              <h1 class="section-heading" style="margin-top: 4px;" data-i18n="admin.title">DOSTI Counter &amp; Admin</h1>
+            </div>
+            <div class="admin-header-actions">
+              <div class="lang-switch">
+                <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+                <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+              </div>
+              <button type="button" class="btn btn-paper btn-sm" id="exportCsvBtn" data-i18n="admin.table.exportCsv">Export CSV</button>
+              <button type="button" class="btn btn-primary btn-sm" id="adminLogoutBtn" data-i18n="admin.logout">Log Out</button>
+            </div>
+          </div>
+
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn is-active" data-admin-tab="overview" data-i18n="admin.tabs.overview">Overview</button>
+            <button type="button" class="tab-btn" data-admin-tab="verify" data-i18n="admin.tabs.verify">Verify &amp; Redeem</button>
+            <button type="button" class="tab-btn" data-admin-tab="coupons" data-i18n="admin.tabs.coupons">Coupons</button>
+            <button type="button" class="tab-btn" data-admin-tab="customers" data-i18n="admin.tabs.customers">Customers</button>
+            <button type="button" class="tab-btn" data-admin-tab="history" data-i18n="admin.tabs.history">Redemptions</button>
+            <button type="button" class="tab-btn" data-admin-tab="reports" data-i18n="admin.tabs.reports">Reports</button>
+          </div>
+
+          <!-- Tab: Overview -->
+          <div id="admin-tab-overview" class="animate-settle" style="display: flex; flex-direction: column; gap: 24px;">
+            <div class="kpi-grid" id="adminKpiGrid"></div>
+            <div id="analyticsMountOverview"></div>
+            <div id="expiringAlertBox" class="hidden"></div>
+            <div class="table-card">
+              <div style="padding: 16px 20px; border-bottom: 1px solid rgba(27,59,43,0.1); display: flex; align-items: center; justify-content: space-between;">
+                <h2 style="font-family: var(--font-sans); font-size: 1rem; font-weight: 600;" data-i18n="admin.latestCoupons">Latest Coupons</h2>
+                <button type="button" class="btn-text-link" data-admin-tab="coupons" data-i18n="admin.viewAll">View All</button>
+              </div>
+              <div class="table-scroll" id="overviewLatestTable"></div>
+            </div>
+          </div>
+
+          <!-- Tab: Verify & Redeem -->
+          <div id="admin-tab-verify" class="verify-grid hidden animate-settle">
+            <div class="surface-card" style="display: flex; flex-direction: column; gap: 16px;">
+              <h2 class="section-heading" style="font-size: 1.45rem;" data-i18n="admin.verify.title">Coupon Verification &amp; Redemption</h2>
+              <p style="font-size: 0.875rem; color: var(--muted);" data-i18n="admin.verify.subtitle">
+                Enter a coupon code to inspect validity and redeem one complimentary cup at the counter.
+              </p>
+              <form id="verifyCodeForm" style="display: flex; flex-direction: column; gap: 12px;">
+                <input id="verifyCodeInput" type="text" class="input font-mono" style="text-transform: uppercase; letter-spacing: 0.05em;" data-i18n-placeholder="admin.verify.manualPlaceholder" placeholder="e.g. DS-XXXX-XXXX" />
+                <button type="submit" class="btn btn-primary btn-full" data-i18n="admin.verify.checkBtn">Verify Code</button>
+              </form>
+            </div>
+            <div class="surface-card" id="verifyResultPanel"></div>
+          </div>
+
+          <!-- Tab: Coupons Table -->
+          <div id="admin-tab-coupons" class="table-card hidden animate-settle">
+            <div class="table-toolbar">
+              <input id="adminSearchInput" type="text" class="input input-sm" style="flex: 1 1 220px;" data-i18n-placeholder="admin.table.searchPh" placeholder="Search code, customer, or friend name..." />
+              <select id="adminStatusFilter" class="input input-sm" style="width: auto;">
+                <option value="all" data-i18n="admin.table.allStatuses">All Statuses</option>
+                <option value="active" data-i18n="coupon.statuses.active">Active</option>
+                <option value="redeemed" data-i18n="coupon.statuses.redeemed">Redeemed</option>
+                <option value="expired" data-i18n="coupon.statuses.expired">Expired</option>
+                <option value="cancelled" data-i18n="coupon.statuses.cancelled">Cancelled</option>
+              </select>
+              <select id="adminGiftFilter" class="input input-sm" style="width: auto;">
+                <option value="all" data-i18n="admin.table.allGifts">All Gifts</option>
+                <option value="tea" data-i18n="coupon.freeTea">One Free Tea</option>
+                <option value="coffee" data-i18n="coupon.freeCoffee">One Free Coffee</option>
+              </select>
+            </div>
+            <div class="table-scroll" id="adminCouponsTable"></div>
+          </div>
+
+          <!-- Tab: Customers -->
+          <div id="admin-tab-customers" class="table-card hidden animate-settle">
+            <div class="table-scroll" id="adminCustomersTable"></div>
+          </div>
+
+          <!-- Tab: Redemptions -->
+          <div id="admin-tab-history" class="table-card hidden animate-settle">
+            <div class="table-scroll" id="adminRedemptionsTable"></div>
+          </div>
+
+          <!-- Tab: Reports -->
+          <div id="admin-tab-reports" class="hidden animate-settle" style="display: flex; flex-direction: column; gap: 24px;">
+            <div id="analyticsMountReports"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <img src="./assets/logo.jpeg" alt="DOSTI" class="footer-logo" />
+          <p class="footer-tagline" data-i18n="footer.tagline">Buy one cup of tea, gift one cup to your friend.</p>
+        </div>
+        <div class="footer-links">
+          <button type="button" class="footer-link-btn" data-nav="home" data-scroll="register" data-i18n="nav.giftCup">Gift a Cup</button>
+          <button type="button" class="footer-link-btn" data-nav="lookup" data-i18n="nav.myCoupon">My Coupon</button>
+          <button type="button" class="footer-link-btn" data-nav="admin" data-i18n="nav.admin">Admin</button>
+          <span aria-hidden="true">·</span>
+          <span id="footerCopyright">© 2026 DOSTI Tea House. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal: Returning Customer Past History -->
+    <div id="pastHistoryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pastHistoryTitle">
+      <div class="modal-panel animate-coupon-reveal">
+        <div class="modal-header">
+          <div class="gold-sweep-bar animate-gold-sweep" aria-hidden="true"></div>
+          <div class="modal-header-left">
+            <div class="logo-plate">
+              <img src="./assets/logo.jpeg" alt="DOSTI" style="height: 36px;" />
+            </div>
+            <div style="min-width: 0;">
+              <p style="font-size: 0.75rem; font-weight: 500; color: var(--gold-soft);" id="modalPhoneLabel">DOSTI · ****</p>
+              <h2 id="pastHistoryTitle" style="font-size: 1.35rem; font-weight: 600; color: var(--paper);" data-i18n="modal.historyTitle">
+                Friend Treat Gift History
+              </h2>
+            </div>
+          </div>
+          <button type="button" class="modal-close-btn" id="closeHistoryModalBtn" aria-label="Close">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="modal-kpi-strip hidden" id="modalKpiStrip"></div>
+        <div class="modal-filter-row hidden" id="modalFilterRow"></div>
+        <div class="modal-body" id="modalHistoryBody"></div>
+
+        <div class="modal-footer">
+          <p style="font-size: 0.75rem; color: var(--muted);" data-i18n="register.historyPrivacy">Phone numbers remain masked for privacy.</p>
+          <button type="button" class="btn btn-paper btn-sm" id="continueRegBtn" data-i18n="modal.continueBtn">Continue Registration</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Admin Coupon Detail / Cancel -->
+    <div id="adminCouponModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-panel modal-panel-sm animate-coupon-reveal">
+        <div class="modal-header">
+          <div style="min-width: 0;">
+            <p style="font-size: 0.75rem; color: var(--gold-soft);" data-i18n="coupon.codeLabel">Coupon Code</p>
+            <h2 id="adminModalCode" class="font-mono" style="font-size: 1.35rem; font-weight: 600;"></h2>
+          </div>
+          <button type="button" class="modal-close-btn" id="closeAdminModalBtn" aria-label="Close">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="modal-body" id="adminModalBody"></div>
+      </div>
+    </div>
+
+    <!-- Shared Floating SVG Chart Tooltip -->
+    <div id="chartTooltip" class="chart-tooltip hidden"></div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
